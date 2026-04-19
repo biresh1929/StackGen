@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { margin: 0; }
+
+/* ── Background gradient — ngrok-style multi-color glow ── */
+.app-bg {
+  background-color: #060608;
+  background-image:
+    radial-gradient(ellipse 80% 65% at 10% 60%, rgba(52, 211, 153, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 52% 18%, rgba(99, 55, 235, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 60% at 88% 78%, rgba(236, 72, 153, 0.12) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 40% at 70% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(100deg, #6ee7b7 0%, #818cf8 45%, #f9a8d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient button with subtle multi-color glow ── */
+.btn-gradient {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  position: relative;
+  isolation: isolate;
+  transition: box-shadow 0.2s ease, opacity 0.15s ease;
+  box-shadow:
+    0 0 12px rgba(99, 102, 241, 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #6ee7b7 0%, #818cf8 50%, #f9a8d4 100%);
+  z-index: -1;
+  opacity: 0.3;
+  filter: blur(6px);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+.btn-gradient:hover::before {
+  opacity: 0.5;
+  filter: blur(8px);
+}
+.btn-gradient:hover {
+  box-shadow:
+    0 0 18px rgba(99, 102, 241, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Glass panel ── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }

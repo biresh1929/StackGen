@@ -1,0 +1,21 @@
+import { useState } from 'react';
+import { saveConfig, getSystemInfo } from '../api/client';
+import { useStore } from '../store';
+import type { Platform, Arch } from '../store';
+
+type Step = 'api-key' | 'platform' | 'arch';
+
+function stepIndex(s: Step): number {
+  return ['api-key', 'platform', 'arch'].indexOf(s);
+}
+
+export function SetupScreen() {
+  const { setHasKey, setPlatform, setArch } = useStore();
+  const [step, setStep] = useState<Step>('api-key');
+  const [key, setKey] = useState('');
+  const [keyError, setKeyError] = useState('');
+  const [savingKey, setSavingKey] = useState(false);
+  const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
+  const [detectingPlatform, setDetectingPlatform] = useState(false);
+  const [selectedArch, setSelectedArch] = useState<Arch | null>(null);
+  const [detectingArch, setDetectingArch] = useState(false);
